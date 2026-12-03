@@ -65,7 +65,7 @@ jobs:
           TAP_SIGN_AUTH: ${{ secrets.TAP_SIGN_AUTH }}
           TAP_SIGN_CERT: ${{ github.workspace }}/sign.cer
           KS8500_REPO_TOKEN: ${{ secrets.KS8500_REPO_TOKEN }}
-          SIGN_VERSION: "1.5.0-beta.7+8118ecec"
+          SIGN_VERSION: "1.6.0^"
       # Upload the package so it can be downloaded from GitHub, 
       # and consumed by other steps in this workflow
       
@@ -95,7 +95,7 @@ jobs:
       - name: Setup OpenTAP
         uses: opentap/setup-opentap@main
         with:
-          version: 9.25.1
+          version: 9.35.3
           packages: 'Repository Client:1.0.3-beta.2+a72735c4'
       
       - name: Publish Packages
