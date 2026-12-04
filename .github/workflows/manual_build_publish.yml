@@ -3,6 +3,10 @@ name: Manual Build / Publish Branch
 on: 
   workflow_dispatch: 
     inputs:
+      checkout_ref:
+        description: 'Git ref to build (defaults to the selected workflow ref)'
+        required: false
+        type: string
       publish:
         description: 'Publish to packages.opentap.io'
         required: false
@@ -10,19 +14,17 @@ on:
 
 jobs:
   manual-build-ubuntu:
-    runs-on: ${{ matrix.os }}
-    strategy:
-      matrix:
-        os: [ ubuntu-20.04]
+    runs-on: ubuntu-22.04
     steps:
       - name: Setup .NET
-        uses: actions/setup-dotnet@v2
+        uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 9.0.x
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: ${{ inputs.checkout_ref || github.ref }}
       - name: Fix tags
         if: startsWith(github.ref, 'refs/tags/v')
         run: git fetch -f origin ${{ github.ref }}:${{ github.ref }} 
@@ -31,7 +33,7 @@ jobs:
              cd OpenTap.Plugins.PNAX
              dotnet build -c Release
       - name: Upload binaries
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: TapPackage
           retention-days: 14
@@ -41,14 +43,14 @@ jobs:
   manual-publish:
     if: ${{ inputs.publish }}
     environment: packages.opentap.io
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-22.04
     # This step depends on the build step
     needs:
       - manual-build-ubuntu
     steps:
       # Download the tap-package artifact from the Build step
       - name: Download TapPackage Arfifact
-        uses: actions/download-artifact@v3
+        uses: actions/download-artifact@v4
         with:
           name: TapPackage
           path: ./
