@@ -519,7 +519,6 @@ namespace OpenTap.Plugins.PNAX
                 Log.Error("Cannot query channels!");
                 return;
             }
-
         }
 
         public CalAll()
