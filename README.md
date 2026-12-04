@@ -43,14 +43,19 @@ Run the installer and follow the on-screen instructions to complete the installa
 ### Runtime compatibility
 
 The plugin targets .NET 9 and requires a .NET 9-based OpenTAP host/editor with
-OpenTAP 9.35.3 or later and compatible instrument communication dependencies.
+OpenTAP 9.29 or later in the 9.x series and compatible instrument communication dependencies.
 .NET Framework-based hosts cannot load this version; users remaining on those
 hosts must use an earlier compatible plugin release.
 
-The optional TestPlanGenerator targets .NET 9 for Windows and requires compatible
-editor/WPF packages and Microsoft Excel.
+The optional TestPlanGenerator targets .NET 9 for Windows and requires OpenTAP
+9.35.3, compatible editor/WPF packages and Microsoft Excel.
 
 ### Build from source (Windows with Visual Studio and the .NET 9 SDK installed):
+
+The core plugin compiles against OpenTAP 9.29.0 to preserve its minimum API
+dependency. Build tooling and the Debug development editor use OpenTAP /
+Developer's System 9.35.3; CI also uses OpenTAP 9.35.3.
+
 ```
 git clone https://github.com/opentap/Network-Analyzer.git
 cd Network-Analyzer

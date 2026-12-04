@@ -19,7 +19,7 @@
 
   <ItemGroup>
     <!-- Developer's System is needed to debug in 'Editor' -->
-    <AdditionalOpenTapPackage Include="Developer's System" Version="9" />
+    <AdditionalOpenTapPackage Include="Developer's System" Version="9.35.3" />
 
     <!--<AdditionalOpenTapPackage Include="Developer's System CE" />-->
   </ItemGroup>

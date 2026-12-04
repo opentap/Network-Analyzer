@@ -14,7 +14,7 @@
 
   <ItemGroup Condition="'$(Configuration)' == 'Debug'">
     <!-- Developer's System is needed to debug in 'Editor' -->
-    <AdditionalOpenTapPackage Include="Developer's System" Version="9" />
+    <AdditionalOpenTapPackage Include="Developer's System" Version="9.35.3" />
 	  <!--<AdditionalOpenTapPackage Include="Developer's System CE" />-->
   </ItemGroup>
 
@@ -31,8 +31,12 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="OpenTAP" Version="9.35.3" />
-	  <OpenTapPackageReference Include="OpenTAP" />
+    <PackageReference Include="OpenTAP" Version="9.35.3" ExcludeAssets="compile;runtime" />
+    <PackageDownload Include="OpenTAP" Version="[9.29.0]" />
+    <Reference Include="OpenTap">
+      <HintPath>$(NuGetPackageRoot)opentap\9.29.0\lib\netstandard2.0\OpenTap.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
   </ItemGroup>
 
 	<ItemGroup>
